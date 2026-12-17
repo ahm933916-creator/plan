@@ -11,3 +11,34 @@
 
 .province-ratio{pointer-events:none}.province-ratio rect{stroke:#081521;stroke-width:.18}.province-ratio text{font-family:Cairo,sans-serif;font-size:1.55px;font-weight:700;paint-order:stroke;stroke:#071521;stroke-width:.4px}.ratio-male{fill:#d8efff}.ratio-female{fill:#ffe1e6}.province-value{font-size:1.65px}
 .segment-label{font-family:Cairo,sans-serif;font-size:1.45px;font-weight:700;paint-order:stroke;stroke:#071521;stroke-width:.45px;pointer-events:none}.blue-label{fill:#e5f5ff}.red-label{fill:#ffe9ed}.segment-leader{stroke-width:.3;fill:none}.blue-leader{stroke:#67b6ef}.red-leader{stroke:#f38a99}.value-callout{fill:none;stroke-width:.3;pointer-events:none}.blue-callout{stroke:#67b6ef}.red-callout{stroke:#f38a99}.empty-label{fill:#6b8792;font-size:1.25px}
+
+/* تقرير الطباعة: صفحة أفقية بأكبر مساحة ممكنة للمخطط */
+@page{size:A4 landscape;margin:7mm}
+@media print{
+  *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+  body,.app{background:#fff!important;color:#111!important;min-height:0!important}
+  .topbar,.rail,.hero-badge,.viz-header .viz-actions,.chart-panel:before{display:none!important}
+  .workspace{display:block!important;min-height:0!important}
+  .canvas{padding:0!important;width:100%!important;max-width:none!important}
+  .hero{display:block!important;margin:0 0 4mm!important;padding:0!important}
+  .hero .eyebrow,.hero p{display:none!important}
+  .hero h2{color:#111!important;font-size:18pt!important;margin:0 0 3mm!important;text-align:center!important}
+  .stats{display:none!important}
+  .chart-panel{display:block!important;width:100%!important;min-height:0!important;height:calc(190mm - 16mm)!important;padding:0!important;border:0!important;border-radius:0!important;background:#fff!important;overflow:visible!important}
+  .chart-card{width:100%!important;height:100%!important;min-height:0!important;background:#fff!important}
+  .chart-card>div[style],.chart-card>div[style*="height"]{width:100%!important;height:100%!important}
+  .syria-map-card{width:100%!important;height:100%!important;min-height:0!important;padding:0!important;background:#fff!important;color:#111!important}
+  .syria-map-card .map-heading{margin:0 0 2mm!important;max-width:none!important}
+  .syria-map-card .map-heading strong{color:#111!important;font-size:15pt!important}
+  .syria-map-card .map-heading span{color:#555!important;font-size:9pt!important}
+  .syria-map-wrap{width:100%!important;max-width:none!important;height:145mm!important;background:#fff!important;border:1px solid #999!important;border-radius:0!important;padding:0!important}
+  .syria-real-svg{width:100%!important;height:100%!important}
+  .province-label{fill:#111!important;stroke:#fff!important;stroke-width:.45px!important}
+  .segment-label{stroke:#fff!important;stroke-width:.3px!important}
+  .map-legend{color:#333!important;font-size:9pt!important;margin-top:2mm!important}
+  .map-legend i{border:1px solid #555!important}
+  .province-detail{color:#111!important;background:#fff!important;border:1px solid #999!important;max-width:none!important;margin-top:3mm!important}
+  .province-detail strong,.province-detail small,.detail-stat span{color:#111!important}
+  .map-actions,.map-fullscreen .map-actions{display:none!important}
+  .circle-network,.mekko{width:100%!important;max-width:none!important}
+}
