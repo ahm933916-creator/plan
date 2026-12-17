@@ -28,8 +28,12 @@ export function Bars({tree,colors}){
  return <div className="chart-card"><EChart option={option}/></div>;
 }
 
-export function Hierarchy({tree,chart,colors,title}){
- const option={color:colors,tooltip:{trigger:'item',formatter:p=>`${p.name}<br/><b>${fmt(p.value)}</b>`},title:{text:title,left:'center',top:10,textStyle:{color:'#e7f0f7',fontFamily:'Cairo',fontSize:16}},series:[{type:chart,data:tree,top:55,bottom:20,left:15,right:15,label:{color:'#e7f0f7',fontFamily:'Cairo'},itemStyle:{borderColor:'#0a1828',borderWidth:2}}]};
+const metricText=(value,total,mode)=>{const pct=total?Math.round(value/total*100):0;return mode==='count'?fmt(value):mode==='percent'?`${pct}%`:`${fmt(value)} · ${pct}%`;};
+
+export function Hierarchy({tree,chart,colors,title,displayMode='both'}){
+ const total=tree.reduce((s,d)=>s+d.value,0)||1;
+ const label={color:'#e7f0f7',fontFamily:'Cairo',formatter:p=>`${p.name}\n${metricText(p.value,total,displayMode)}`};
+ const option={color:colors,tooltip:{trigger:'item',formatter:p=>`${p.name}<br/><b>${metricText(p.value,total,displayMode)}</b>`},title:{text:title,left:'center',top:10,textStyle:{color:'#e7f0f7',fontFamily:'Cairo',fontSize:16}},series:[{type:chart,data:tree,top:55,bottom:20,left:15,right:15,label,itemStyle:{borderColor:'#0a1828',borderWidth:2}}]};
  return <div className="chart-card"><EChart option={option}/></div>;
 }
 
@@ -51,11 +55,16 @@ export function Bubbles({tree,colors}){
  </div>;
 }
 
-export function MapMock({tree,colors}){
+const normalizeMapName=name=>name==='مدينة دمشق'?'دمشق':name;
+const geoCenter=feature=>{const coords=feature.geometry.type==='Polygon'?feature.geometry.coordinates.flat():feature.geometry.coordinates.flat(2);const points=feature.geometry.type==='Polygon'?coords.flat():coords;let x=0,y=0,n=0;points.forEach(p=>{if(Array.isArray(p)&&p.length>=2){x+=p[0];y+=p[1];n++}});return n?[x/n,y/n]:[36,35]};
+
+export function MapMock({tree,colors,displayMode='both'}){
  const geo={...syriaGeoJSON,features:syriaGeoJSON.features.map(f=>({...f,properties:{...f.properties,name:f.properties.NAME_ARA}}))};
  echarts.registerMap('syria-governorates',geo);
- const byName=new Map(tree.map(d=>[d.name,d.value]));
- const data=geo.features.map((feature,i)=>({name:feature.properties.name,value:byName.get(feature.properties.name)||0,itemStyle:{areaColor:colors[i%colors.length]}}));
- const option={backgroundColor:'transparent',tooltip:{trigger:'item',formatter:p=>`<b>${p.name}</b><br/>القيمة: <strong>${fmt(p.value)}</strong>`},visualMap:{show:false,min:0,max:Math.max(...data.map(d=>d.value),1),inRange:{color:['#17344b','#1f7890','#27d3c2']}},series:[{name:'المحافظات السورية',type:'map',map:'syria-governorates',roam:true,zoom:1.05,layoutCenter:['50%','52%'],layoutSize:'105%',data,label:{show:true,color:'#f4fbfc',fontFamily:'Cairo',fontSize:10,formatter:p=>`${p.name}\n${fmt(p.value)}`},itemStyle:{areaColor:'#17334a',borderColor:'#9bd8d5',borderWidth:1},emphasis:{label:{show:true,color:'#fff',fontWeight:'bold'},itemStyle:{areaColor:'#27d3c2',borderColor:'#fff',borderWidth:1.5}}}]};
- return <div className="syria-map-card" dir="rtl"><div className="map-heading"><div><strong>خريطة سوريا</strong><span>توزيع القيم حسب المحافظة · حدود إدارية فعلية</span></div><span className="map-status"><i/> بيانات تفاعلية</span></div><div className="syria-map-wrap real-map"><EChart option={option} height={330}/></div><div className="map-legend">{tree.slice(0,5).map((d,i)=><span key={d.name}><i style={{background:colors[i%colors.length]}}/>{d.name} <b>{fmt(d.value)}</b></span>)}</div></div>;
-}
+ const byName=new Map(tree.map(d=>[normalizeMapName(d.name),d]));
+ const data=geo.features.map((feature,i)=>{const d=byName.get(feature.properties.name);return {name:feature.properties.name,value:d?.value||0,itemStyle:{areaColor:colors[i%colors.length]}}});
+ const max=Math.max(...data.map(d=>d.value),1);
+ const pies=geo.features.map((feature,i)=>{const d=byName.get(feature.properties.name), children=d?.children||[];if(!d||children.length<2)return null;const center=geoCenter(feature), total=d.value||1;return {type:'pie',coordinateSystem:'geo',center,radius:[0,Math.max(2.2,Math.min(5.2,Math.sqrt(d.value/max)*5.2))],z:10,avoidLabelOverlap:true,tooltip:{formatter:p=>`${feature.properties.name} · ${p.name}<br/><b>${metricText(p.value,total,displayMode)}</b>`},label:{show:true,color:'#fff',fontFamily:'Cairo',fontSize:7,formatter:p=>`${p.name}\n${metricText(p.value,total,displayMode)}`},labelLine:{show:false},itemStyle:{borderColor:'#07111f',borderWidth:1},data:children.map((c,j)=>({name:c.name,value:c.value,itemStyle:{color:j===0?'#2f80c9':'#d52f52'}}))};}).filter(Boolean);
+ const option={backgroundColor:'transparent',tooltip:{trigger:'item',formatter:p=>`<b>${p.name}</b><br/>${metricText(p.value,max,displayMode)}`},geo:{map:'syria-governorates',roam:true,zoom:1.05,layoutCenter:['50%','52%'],layoutSize:'105%',silent:true,itemStyle:{areaColor:'#17334a',borderColor:'#9bd8d5',borderWidth:1},emphasis:{itemStyle:{areaColor:'#27d3c2'}}},series:[{name:'المحافظات السورية',type:'map',map:'syria-governorates',geoIndex:0,data,label:{show:true,color:'#f4fbfc',fontFamily:'Cairo',fontSize:9,formatter:p=>`${p.name}\n${metricText(p.value,max,displayMode)}`},itemStyle:{areaColor:'#17334a',borderColor:'#9bd8d5',borderWidth:1},emphasis:{label:{show:true,color:'#fff',fontWeight:'bold'},itemStyle:{areaColor:'#27d3c2',borderColor:'#fff',borderWidth:1.5}}},...pies]};
+ return <div className="syria-map-card" dir="rtl"><div className="map-heading"><div><strong>خريطة سوريا</strong><span>المحافظة مقسمة حسب الطبقة الثانية · العدد والنسبة</span></div><span className="map-status"><i/> طبقتان تفاعليتان</span></div><div className="syria-map-wrap real-map"><EChart option={option} height={330}/></div><div className="map-legend"><span><i style={{background:'#2f80c9'}}/> ذكور</span><span><i style={{background:'#d52f52'}}/> إناث</span>{tree.slice(0,3).map((d,i)=><span key={d.name}><i style={{background:colors[i%colors.length]}}/>{d.name} <b>{metricText(d.value,max,displayMode)}</b></span>)}</div></div>;
+ }
