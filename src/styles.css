@@ -52,3 +52,13 @@
   .print-report-chart .chart-panel{display:block!important}
   .print-report-chart .chart-card{display:flex!important}
 }
+
+@media print{
+  body,.app,.workspace,.canvas{background:#fff!important;color:#111!important}
+  .canvas{display:block!important}
+  .canvas>.chart-panel{display:block!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:0!important;background:#fff!important;border:0!important}
+  .canvas>.chart-panel>.report-object{display:none!important}
+  .canvas>.chart-panel>.report-print-area{display:block!important;width:100%!important;background:#fff!important;color:#111!important}
+  .report-print-area .print-report-chart{display:block!important;width:100%!important}
+  .report-print-area .chart-panel{display:block!important;background:#fff!important;color:#111!important}
+}
