@@ -1,6 +1,7 @@
 import React, {useEffect, useRef} from 'react';
 import * as echarts from 'echarts';
 import Plot from 'react-plotly.js';
+import syriaGeoJSON from '../data/syria-governorates.json';
 
 const fmt=n=>Number(n||0).toLocaleString('ar-SY');
 
@@ -50,16 +51,11 @@ export function Bubbles({tree,colors}){
  </div>;
 }
 
-const mapPositions={دمشق:[53,57],'ريف دمشق':[48,68],القنيطرة:[35,72],درعا:[39,84],السويداء:[60,84],حمص:[55,44],حماة:[54,32],طرطوس:[37,42],اللاذقية:[29,30],إدلب:[35,17],حلب:[57,14],الرقة:[75,25],'دير الزور':[84,40],الحسكة:[82,13]};
-const fallbackPositions=[[52,56],[45,68],[35,80],[57,42],[42,30],[61,18],[77,28],[83,48]];
-
 export function MapMock({tree,colors}){
- const max=Math.max(...tree.map(d=>d.value),1);
- return <div className="syria-map-card" dir="rtl"><div className="map-heading"><div><strong>خريطة سوريا</strong><span>توزيع القيم حسب المحافظة</span></div><span className="map-status"><i/> بيانات تفاعلية</span></div>
-  <div className="syria-map-wrap"><svg className="syria-map" viewBox="0 0 100 100" role="img" aria-label="خريطة سوريا"><defs><linearGradient id="syriaFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#1b6170"/><stop offset="1" stopColor="#123449"/></linearGradient><filter id="mapGlow"><feGaussianBlur stdDeviation="1.6" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-   <path className="syria-outline" d="M9 18L24 9 45 10 62 5 79 12 92 25 88 39 94 52 84 64 75 78 58 82 45 94 29 87 19 76 12 62 16 48 8 35Z"/>
-   <path className="map-border" d="M24 9L25 31 16 48M45 10L51 28 43 44 45 62 29 87M62 5L60 27 71 39 58 55 58 82M79 12L71 39 84 64M12 62L29 59 45 62 58 55 75 78M19 76L29 59 16 48M88 39L75 46 84 64"/>
-   {tree.map((d,i)=>{const pos=mapPositions[d.name]||fallbackPositions[i%fallbackPositions.length], size=3+((d.value/max)*4); return <g key={`${d.name}-${i}`} className="map-point" filter="url(#mapGlow)" transform={`translate(${pos[0]} ${pos[1]})`}><circle r={size+2} className="map-point-halo" style={{fill:colors[i%colors.length]}}/><circle r={size} className="map-point-core" style={{fill:colors[i%colors.length]}}/><text y={-size-3} textAnchor="middle">{d.name}</text><title>{d.name}: {fmt(d.value)}</title></g>})}
-  </svg></div><div className="map-legend">{tree.slice(0,5).map((d,i)=><span key={d.name}><i style={{background:colors[i%colors.length]}}/>{d.name} <b>{fmt(d.value)}</b></span>)}</div>
- </div>;
+ const geo={...syriaGeoJSON,features:syriaGeoJSON.features.map(f=>({...f,properties:{...f.properties,name:f.properties.NAME_ARA}}))};
+ echarts.registerMap('syria-governorates',geo);
+ const byName=new Map(tree.map(d=>[d.name,d.value]));
+ const data=geo.features.map((feature,i)=>({name:feature.properties.name,value:byName.get(feature.properties.name)||0,itemStyle:{areaColor:colors[i%colors.length]}}));
+ const option={backgroundColor:'transparent',tooltip:{trigger:'item',formatter:p=>`<b>${p.name}</b><br/>القيمة: <strong>${fmt(p.value)}</strong>`},visualMap:{show:false,min:0,max:Math.max(...data.map(d=>d.value),1),inRange:{color:['#17344b','#1f7890','#27d3c2']}},series:[{name:'المحافظات السورية',type:'map',map:'syria-governorates',roam:true,zoom:1.05,layoutCenter:['50%','52%'],layoutSize:'105%',data,label:{show:true,color:'#f4fbfc',fontFamily:'Cairo',fontSize:10,formatter:p=>`${p.name}\n${fmt(p.value)}`},itemStyle:{areaColor:'#17334a',borderColor:'#9bd8d5',borderWidth:1},emphasis:{label:{show:true,color:'#fff',fontWeight:'bold'},itemStyle:{areaColor:'#27d3c2',borderColor:'#fff',borderWidth:1.5}}}]};
+ return <div className="syria-map-card" dir="rtl"><div className="map-heading"><div><strong>خريطة سوريا</strong><span>توزيع القيم حسب المحافظة · حدود إدارية فعلية</span></div><span className="map-status"><i/> بيانات تفاعلية</span></div><div className="syria-map-wrap real-map"><EChart option={option} height={330}/></div><div className="map-legend">{tree.slice(0,5).map((d,i)=><span key={d.name}><i style={{background:colors[i%colors.length]}}/>{d.name} <b>{fmt(d.value)}</b></span>)}</div></div>;
 }
