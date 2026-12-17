@@ -62,3 +62,5 @@
   .report-print-area .print-report-chart{display:block!important;width:100%!important}
   .report-print-area .chart-panel{display:block!important;background:#fff!important;color:#111!important}
 }
+
+.file-button{position:relative;overflow:hidden}.file-button input{position:absolute;inset:0;opacity:0;cursor:pointer}.chart-tabs{display:flex;gap:5px;max-width:45%;overflow:auto}.chart-tab{white-space:nowrap;border:1px solid #294258;background:#10283a;color:#b9ced8;border-radius:6px;padding:5px 8px;font-size:10px}.chart-tab:hover{border-color:#27d3c2;color:#27d3c2}
