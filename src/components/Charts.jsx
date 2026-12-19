@@ -18,7 +18,7 @@ function EChart({option, height=360}){
   return <div ref={ref} style={{width:'100%',height}}/>;
 }
 
-export function Donut({data,title,colors,labelColor="#d8e8ee",labelFontSize=12,valueColor="#d8e8ee",valueFontSize=11,showLayerNames=true}){
+export function Donut({data,title,colors,labelColor="#d8e8ee",labelFontSize=2,valueColor="#d8e8ee",valueFontSize=2,showLayerNames=true}){
  const option={backgroundColor:'transparent',color:colors,tooltip:{trigger:'item',formatter:p=>`${p.name}<br/><b>${fmt(p.value)}</b> (${p.percent}%)`},title:{text:title,left:'center',top:10,textStyle:{color:labelColor,fontFamily:'Cairo',fontSize:labelFontSize}},legend:{bottom:5,left:'center',textStyle:{color:labelColor,fontFamily:'Cairo',fontSize:labelFontSize}},series:[{name:'القيمة',type:'pie',radius:['42%','68%'],center:['50%','52%'],avoidLabelOverlap:true,label:{color:valueColor,fontFamily:'Cairo',fontSize:valueFontSize,formatter:'{b}\n{d}%'},labelLine:{lineStyle:{color:'#5d7688'}},data}]};
  return <div className="chart-card"><EChart option={option}/></div>;
 }
@@ -62,7 +62,7 @@ const pathForFeature=(feature,bounds)=>geoRings(feature).map(ring=>ring.map((p,i
 const featureBounds=geo=>{const pts=geo.features.flatMap(f=>geoRings(f).flat());return {minX:Math.min(...pts.map(p=>p[0])),maxX:Math.max(...pts.map(p=>p[0])),minY:Math.min(...pts.map(p=>p[1])),maxY:Math.max(...pts.map(p=>p[1]))}};
 const featureCenter=(feature,bounds)=>{const b=featureBounds({features:[feature]});return projectPoint([(b.minX+b.maxX)/2,(b.minY+b.maxY)/2],bounds)};
 
-export function MapMock({tree,colors,displayMode='both',showProvinceNames=true,mapColors=['#2f80c9','#d52f52'],areaPercent=100,legendPosition='bottom',labelColor='#f8ffff',labelFontSize=12,valueColor='#e5f5ff',valueFontSize=11,showLayerNames=true}){
+export function MapMock({tree,colors,displayMode='both',showProvinceNames=true,mapColors=['#2f80c9','#d52f52'],areaPercent=100,legendPosition='bottom',labelColor='#f8ffff',labelFontSize=2,valueColor='#e5f5ff',valueFontSize=2,showLayerNames=true}){
  const [selected,setSelected]=useState(null),[fullscreen,setFullscreen]=useState(false);
  const geo={...syriaGeoJSON,features:syriaGeoJSON.features.map(f=>({...f,properties:{...f.properties,name:f.properties.NAME_ARA}}))};
  const byName=new Map(tree.map(d=>[normalizeMapName(d.name),d]));
