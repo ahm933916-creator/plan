@@ -4,55 +4,44 @@ import Plot from 'react-plotly.js';
 import syriaGeoJSON from '../data/syria-governorates.json';
 
 const fmt=n=>Number(n||0).toLocaleString('ar-SY');
+const chartSize=(value,fallback,min,max)=>Math.max(min,Math.min(max,Number(value)||fallback));
 
-function EChart({option, height=360}){
-  const ref=useRef(null);
-  useEffect(()=>{
-    if(!ref.current)return;
-    const chart=echarts.init(ref.current);
-    chart.setOption(option,{notMerge:true});
-    const onResize=()=>chart.resize();
-    window.addEventListener('resize',onResize);
-    return()=>{window.removeEventListener('resize',onResize);chart.dispose();};
-  },[option]);
-  return <div ref={ref} style={{width:'100%',height}}/>;
+function EChart({option,height=360}){
+ const ref=useRef(null);
+ useEffect(()=>{if(!ref.current)return;const chart=echarts.init(ref.current);chart.setOption(option,{notMerge:true});const onResize=()=>chart.resize();window.addEventListener('resize',onResize);return()=>{window.removeEventListener('resize',onResize);chart.dispose();};},[option]);
+ return <div ref={ref} style={{width:'100%',height}}/>;
 }
 
-export function Donut({data,title,colors,labelColor="#d8e8ee",labelFontSize=2,valueColor="#d8e8ee",valueFontSize=2,showLayerNames=true}){
- const option={backgroundColor:'transparent',color:colors,tooltip:{trigger:'item',formatter:p=>`${p.name}<br/><b>${fmt(p.value)}</b> (${p.percent}%)`},title:{text:title,left:'center',top:10,textStyle:{color:labelColor,fontFamily:'Cairo',fontSize:labelFontSize}},legend:{bottom:5,left:'center',textStyle:{color:labelColor,fontFamily:'Cairo',fontSize:labelFontSize}},series:[{name:'القيمة',type:'pie',radius:['42%','68%'],center:['50%','52%'],avoidLabelOverlap:true,label:{color:valueColor,fontFamily:'Cairo',fontSize:valueFontSize,formatter:'{b}\n{d}%'},labelLine:{lineStyle:{color:'#5d7688'}},data}]};
+export function Donut({data,title,colors,labelColor='#d8e8ee',labelFontSize=14,valueColor='#d8e8ee',valueFontSize=12,showLayerNames=true}){
+ const titleSize=chartSize(labelFontSize,16,12,28),nameSize=chartSize(labelFontSize,14,10,20),valueSize=chartSize(valueFontSize,12,10,20);
+ const option={backgroundColor:'transparent',color:colors,tooltip:{trigger:'item',formatter:p=>`${p.name}<br/><b>${fmt(p.value)}</b> (${p.percent}%)`},title:{text:title,left:'center',top:10,textStyle:{color:labelColor,fontFamily:'Cairo',fontSize:titleSize,fontWeight:700}},legend:{bottom:6,left:'center',textStyle:{color:labelColor,fontFamily:'Cairo',fontSize:nameSize}},series:[{name:'القيمة',type:'pie',radius:['42%','68%'],center:['50%','53%'],avoidLabelOverlap:true,label:{show:true,color:valueColor,fontFamily:'Cairo',fontSize:nameSize,lineHeight:nameSize+4,formatter:p=>`${p.name}\n${p.percent}%`},labelLine:{show:true,lineStyle:{color:'#6d8799'}},emphasis:{scale:true,scaleSize:5,label:{show:true,fontSize:valueSize,fontWeight:700}},data}]};
  return <div className="chart-card"><EChart option={option}/></div>;
 }
 
-export function Bars({tree,colors,labelColor="#b9d0da",labelFontSize=11,valueColor="#b9d0da",valueFontSize=11}){
- const option={color:colors,grid:{left:70,right:25,top:25,bottom:45},tooltip:{trigger:'axis',axisPointer:{type:'shadow'}},xAxis:{type:'category',data:tree.map(d=>d.name),axisLabel:{color:labelColor,fontFamily:'Cairo',fontSize:labelFontSize}},yAxis:{type:'value',axisLabel:{color:'#71869a'}},series:[{type:'bar',data:tree.map((d,i)=>({value:d.value,itemStyle:{color:colors[i%colors.length],borderRadius:[5,5,0,0]}})),barWidth:'48%',label:{show:true,position:'top',color:valueColor,fontSize:valueFontSize,fontFamily:'IBM Plex Mono'}}]};
+export function Bars({tree,colors,labelColor='#b9d0da',labelFontSize=12,valueColor='#b9d0da',valueFontSize=12}){
+ const axisSize=chartSize(labelFontSize,12,10,18),valueSize=chartSize(valueFontSize,12,10,20);
+ const option={color:colors,grid:{left:78,right:28,top:42,bottom:58,containLabel:true},tooltip:{trigger:'axis',axisPointer:{type:'shadow'},formatter:items=>{const p=items?.[0];return p?`${p.name}<br/><b>${fmt(p.value)}</b>`:''}},xAxis:{type:'category',data:tree.map(d=>d.name),axisTick:{alignWithLabel:true},axisLabel:{interval:0,hideOverlap:false,color:labelColor,fontFamily:'Cairo',fontSize:axisSize}},yAxis:{type:'value',name:'القيمة',nameTextStyle:{color:labelColor,fontFamily:'Cairo',fontSize:axisSize},axisLabel:{color:labelColor,fontFamily:'IBM Plex Mono',fontSize:axisSize},splitLine:{lineStyle:{color:'#294257'}}},series:[{name:'القيمة',type:'bar',data:tree.map((d,i)=>({name:d.name,value:d.value,itemStyle:{color:colors[i%colors.length],borderRadius:[6,6,0,0]}})),barMaxWidth:58,label:{show:true,position:'top',color:valueColor,fontSize:valueSize,fontFamily:'Cairo',fontWeight:700,formatter:p=>fmt(p.value)}}]};
  return <div className="chart-card"><EChart option={option}/></div>;
 }
 
 const metricText=(value,total,mode)=>{const pct=total?Math.round(value/total*100):0;return mode==='none'?'':mode==='count'?fmt(value):mode==='percent'?`${pct}%`:`${fmt(value)} · ${pct}%`;};
 
-export function Hierarchy({tree,chart,colors,title,displayMode='both',labelColor='#e7f0f7',labelFontSize=16,valueColor='#e5f5ff',valueFontSize=12}){
- const total=tree.reduce((s,d)=>s+d.value,0)||1;
- const label={color:valueColor,fontSize:valueFontSize,fontFamily:'Cairo',formatter:p=>`${p.name}\n${metricText(p.value,total,displayMode)}`};
- const option={color:colors,tooltip:{trigger:'item',formatter:p=>`${p.name}<br/><b>${metricText(p.value,total,displayMode)}</b>`},title:{text:title,left:'center',top:10,textStyle:{color:'#e7f0f7',fontFamily:'Cairo',fontSize:16}},series:[{type:chart,data:tree,top:55,bottom:20,left:15,right:15,label,itemStyle:{borderColor:'#0a1828',borderWidth:2}}]};
+export function Hierarchy({tree,chart,colors,title,displayMode='both',labelColor='#e7f0f7',labelFontSize=14,valueColor='#e5f5ff',valueFontSize=12}){
+ const total=tree.reduce((s,d)=>s+d.value,0)||1;const nameSize=chartSize(labelFontSize,14,10,20),valueSize=chartSize(valueFontSize,12,10,18);
+ const label={color:labelColor,fontSize:nameSize,fontFamily:'Cairo',fontWeight:600,formatter:p=>{const value=metricText(p.value,total,displayMode);return value?`${p.name}\n${value}`:p.name;}};
+ const option={color:colors,tooltip:{trigger:'item',formatter:p=>`${p.name}<br/><b>${metricText(p.value,total,displayMode)}</b>`},title:{text:title,left:'center',top:10,textStyle:{color:labelColor,fontFamily:'Cairo',fontSize:chartSize(labelFontSize,16,12,26),fontWeight:700}},series:[{type:chart,data:tree,top:55,bottom:20,left:15,right:15,label,itemStyle:{borderColor:'#0a1828',borderWidth:2},labelLayout:{hideOverlap:true},emphasis:{label:{fontSize:valueSize+2,fontWeight:700}}}]};
  return <div className="chart-card"><EChart option={option}/></div>;
 }
 
-export function Marimekko({tree,colors,title,labelColor="#e7f0f7",labelFontSize=12,valueColor="#e5f5ff",valueFontSize=11}){
- const total=tree.reduce((s,d)=>s+d.value,0)||1; let cursor=0; const centers=tree.map(d=>{const c=cursor+d.value/2;cursor+=d.value;return c}); const cats=[...new Set(tree.flatMap(d=>(d.children||[{name:'الإجمالي'}]).map(c=>c.name)))];
- const traces=cats.map((cat,i)=>({type:'bar',name:cat,x:centers,y:tree.map(d=>{const f=(d.children||[{name:'الإجمالي',value:d.value}]).find(c=>c.name===cat);return f?f.value/d.value*100:0}),width:tree.map(d=>d.value*.96),marker:{color:colors[i%colors.length],line:{color:'#0a1828',width:2}},text:tree.map(d=>{const f=(d.children||[]).find(c=>c.name===cat);return f&&f.value/d.value>.12?`${Math.round(f.value/d.value*100)}%`:''}),textposition:'inside',textfont:{color:valueColor,size:valueFontSize},hovertemplate:`${cat}<br>%{y:.1f}%<extra></extra>`}));
- return <div className="chart-card" style={{display:'block',padding:'16px'}}><Plot data={traces} layout={{paper_bgcolor:'transparent',plot_bgcolor:'transparent',title:{text:`${title} · Marimekko`,font:{family:'Cairo',color:labelColor,size:labelFontSize}},barmode:'stack',xaxis:{tickvals:centers,ticktext:tree.map(d=>`${d.name} (${fmt(d.value)})`),tickfont:{family:'Cairo',color:labelColor,size:labelFontSize},gridcolor:'#20384d'},yaxis:{range:[0,100],ticksuffix:'%',tickfont:{color:labelColor,size:labelFontSize},gridcolor:'#20384d'},legend:{orientation:'h',y:1.12,font:{family:'Cairo',color:labelColor,size:labelFontSize}},margin:{t:75,b:70,l:55,r:20},autosize:true}} config={{responsive:true,displaylogo:false,toImageButtonOptions:{format:'png',filename:'arabic-bi-marimekko',scale:3}}} useResizeHandler style={{width:'100%',height:350}} /></div>;
+export function Marimekko({tree,colors,title,labelColor='#e7f0f7',labelFontSize=12,valueColor='#e5f5ff',valueFontSize=11}){
+ const total=tree.reduce((s,d)=>s+d.value,0)||1;let cursor=0;const centers=tree.map(d=>{const c=cursor+d.value/2;cursor+=d.value;return c});const cats=[...new Set(tree.flatMap(d=>(d.children||[{name:'الإجمالي'}]).map(c=>c.name)))];const axisSize=chartSize(labelFontSize,12,10,18),valueSize=chartSize(valueFontSize,11,9,17);
+ const traces=cats.map((cat,i)=>({type:'bar',name:cat,x:centers,y:tree.map(d=>{const f=(d.children||[{name:'الإجمالي',value:d.value}]).find(c=>c.name===cat);return f?f.value/d.value*100:0}),width:tree.map(d=>d.value*.96),marker:{color:colors[i%colors.length],line:{color:'#0a1828',width:2}},text:tree.map(d=>{const f=(d.children||[]).find(c=>c.name===cat);return f&&f.value/d.value>.1?`${cat}<br>${Math.round(f.value/d.value*100)}%`:''}),textposition:'inside',insidetextanchor:'middle',textfont:{family:'Cairo',color:valueColor,size:valueSize},hovertemplate:`<b>%{x}</b><br>${cat}: %{y:.1f}%<extra></extra>`}));
+ return <div className="chart-card" style={{display:'block',padding:'16px'}}><Plot data={traces} layout={{paper_bgcolor:'transparent',plot_bgcolor:'transparent',title:{text:`${title} · Marimekko`,font:{family:'Cairo',color:labelColor,size:chartSize(labelFontSize,16,12,26)}},barmode:'stack',xaxis:{tickvals:centers,ticktext:tree.map(d=>`${d.name}<br>${fmt(d.value)}`),tickfont:{family:'Cairo',color:labelColor,size:axisSize},gridcolor:'#20384d',automargin:true},yaxis:{range:[0,100],ticksuffix:'%',title:{text:'النسبة المئوية',font:{family:'Cairo',color:labelColor,size:axisSize}},tickfont:{color:labelColor,size:axisSize},gridcolor:'#20384d'},legend:{orientation:'h',y:1.12,font:{family:'Cairo',color:labelColor,size:axisSize}},margin:{t:78,b:82,l:62,r:20},autosize:true}} config={{responsive:true,displaylogo:false,toImageButtonOptions:{format:'png',filename:'arabic-bi-marimekko',scale:3}}} useResizeHandler style={{width:'100%',height:390}}/></div>;
 }
 
-export function Bubbles({tree,colors,labelColor="#edf5f8",labelFontSize=13,valueColor="#f1f8fb",valueFontSize=15}){
- const items=tree.slice(0,14), max=Math.max(...items.map(d=>d.value),1), total=items.reduce((s,d)=>s+d.value,0)||1;
- return <div className="circle-network" dir="rtl">
-  <div className="circle-network-head"><div><strong>توزيع الفئات</strong><span>شبكة حلقات دائرية متعددة</span></div><b>{fmt(total)} <small>الإجمالي</small></b></div>
-  <div className="circle-grid">{items.map((d,i)=>{const pct=Math.max(8,Math.round(d.value/max*100)), color=colors[i%colors.length], second=colors[(i+1)%colors.length]; return <div className="circle-card" key={`${d.name}-${i}`}>
-   <strong>{d.name}</strong><small>{fmt(d.value)} سجل</small>
-   <div className="circle-ring" style={{background:`conic-gradient(${color} 0 ${pct*3.6}deg, ${second} ${pct*3.6}deg ${Math.min(99,pct+22)*3.6}deg, #20384d ${Math.min(99,pct+22)*3.6}deg 360deg)`}}><div className="circle-hole"><b>{fmt(d.value)}</b><span>{Math.round(d.value/total*100)}%</span></div></div>
-   <div className="circle-meta"><i style={{background:color}}/>حصة الفئة <b>{Math.round(d.value/total*100)}%</b></div>
-  </div>})}</div>
- </div>;
+export function Bubbles({tree,colors,labelColor='#edf5f8',labelFontSize=13,valueColor='#f1f8fb',valueFontSize=15}){
+ const items=tree.slice(0,14),max=Math.max(...items.map(d=>d.value),1),total=items.reduce((s,d)=>s+d.value,0)||1;const nameSize=chartSize(labelFontSize,13,10,18),valueSize=chartSize(valueFontSize,15,11,22);
+ return <div className="circle-network" dir="rtl"><div className="circle-network-head"><div><strong style={{fontSize:nameSize+4}}>توزيع الفئات</strong><span>شبكة حلقات دائرية متعددة</span></div><b style={{fontSize:valueSize}}>{fmt(total)} <small>الإجمالي</small></b></div><div className="circle-grid">{items.map((d,i)=>{const pct=Math.max(8,Math.round(d.value/max*100)),color=colors[i%colors.length],second=colors[(i+1)%colors.length];return <div className="circle-card" key={`${d.name}-${i}`}><strong style={{fontSize:nameSize}}>{d.name}</strong><small>{fmt(d.value)} سجل · {Math.round(d.value/total*100)}%</small><div className="circle-ring" style={{background:`conic-gradient(${color} 0 ${pct*3.6}deg, ${second} ${pct*3.6}deg ${Math.min(99,pct+22)*3.6}deg, #20384d ${Math.min(99,pct+22)*3.6}deg 360deg)`}}><div className="circle-hole"><b style={{fontSize:valueSize}}>{fmt(d.value)}</b><span>{Math.round(d.value/total*100)}%</span></div></div><div className="circle-meta"><i style={{background:color}}/>حصة الفئة <b>{Math.round(d.value/total*100)}%</b></div></div>})}</div></div>;
 }
 
 const normalizeMapName=name=>String(name??'').trim().replace(/\s+/g,' ').replace(/^مدينة\s+/,'')||'غير محدد';
