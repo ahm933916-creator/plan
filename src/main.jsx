@@ -6,7 +6,7 @@ import {buildHierarchyTree,demoRows} from './utils/hierarchy';
 import {Donut,Bars,Marimekko,Bubbles,MapMock,Hierarchy} from './components/Charts';
 import './styles.css';
 
-const palettes={signal:['#2E8B70','#D4A63A','#6BB6A5','#E8C873','#4A7890','#B97A4B'],ocean:['#45D6E8','#3B82F6','#2563EB','#6366F1','#8B5CF6','#A78BFA'],warm:['#FF8A5B','#F7C948','#E86A92','#C084FC','#F59E0B','#FB7185'],forest:['#34D399','#10B981','#059669','#84CC16','#65A30D','#A3E635'],sunset:['#F97316','#EF4444','#F59E0B','#EC4899','#BE123C','#FDBA74'],violet:['#A78BFA','#8B5CF6','#7C3AED','#C084FC','#E879F9','#F0ABFC'],slate:['#38BDF8','#0EA5E9','#0284C7','#64748B','#475569','#94A3B8']};
+const palettes={signal:['#127C72','#D4A63A','#6BB6A5','#E8C873','#4A7890','#B97A4B'],ocean:['#45D6E8','#3B82F6','#2563EB','#6366F1','#8B5CF6','#A78BFA'],warm:['#FF8A5B','#F7C948','#E86A92','#C084FC','#F59E0B','#FB7185'],forest:['#34D399','#10B981','#059669','#84CC16','#65A30D','#A3E635'],sunset:['#F97316','#EF4444','#F59E0B','#EC4899','#BE123C','#FDBA74'],violet:['#A78BFA','#8B5CF6','#7C3AED','#C084FC','#E879F9','#F0ABFC'],slate:['#38BDF8','#0EA5E9','#0284C7','#64748B','#475569','#94A3B8']};
 const mapPalettes={signal:['#8FD8B5','#E9BE63'],ocean:['#2563EB','#F43F5E'],warm:['#F97316','#DB2777'],forest:['#16A34A','#DC2626'],sunset:['#F59E0B','#E11D48'],violet:['#7C3AED','#DB2777'],slate:['#0284C7','#64748B']};
 const colorRgb=hex=>{const h=String(hex||'').replace('#','');if(h.length!==6)return null;return [parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];};
 const colorLum=hex=>{const rgb=colorRgb(hex);if(!rgb)return .12;const c=rgb.map(v=>{const x=v/255;return x<=.03928?x/12.92:((x+.055)/1.055)**2.4;});return .2126*c[0]+.7152*c[1]+.0722*c[2];};
