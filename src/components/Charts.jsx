@@ -62,7 +62,7 @@ const pathForFeature=(feature,bounds)=>geoRings(feature).map(ring=>ring.map((p,i
 const featureBounds=geo=>{const pts=geo.features.flatMap(f=>geoRings(f).flat());return {minX:Math.min(...pts.map(p=>p[0])),maxX:Math.max(...pts.map(p=>p[0])),minY:Math.min(...pts.map(p=>p[1])),maxY:Math.max(...pts.map(p=>p[1]))}};
 const featureCenter=(feature,bounds)=>{const b=featureBounds({features:[feature]});return projectPoint([(b.minX+b.maxX)/2,(b.minY+b.maxY)/2],bounds)};
 
-export function MapMock({tree,colors,displayMode='both',showProvinceNames=true,mapColors=['#2f80c9','#d52f52'],areaPercent=100,legendPosition='bottom',labelColor='#f8ffff',labelFontSize=12,valueColor='#e5f5ff',valueFontSize=11}){
+export function MapMock({tree,colors,displayMode='both',showProvinceNames=true,mapColors=['#2f80c9','#d52f52'],areaPercent=100,legendPosition='bottom',labelColor='#f8ffff',labelFontSize=12,valueColor='#e5f5ff',valueFontSize=11,showLayerNames=true}){
  const [selected,setSelected]=useState(null),[fullscreen,setFullscreen]=useState(false);
  const geo={...syriaGeoJSON,features:syriaGeoJSON.features.map(f=>({...f,properties:{...f.properties,name:f.properties.NAME_ARA}}))};
  const byName=new Map(tree.map(d=>[normalizeMapName(d.name),d]));
