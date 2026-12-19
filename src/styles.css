@@ -97,3 +97,18 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
 .app.theme-light .circle-hole,.app.theme-dark .circle-hole{background:#fff!important}.app.theme-light .circle-hole b,.app.theme-light .circle-hole span,.app.theme-dark .circle-hole b,.app.theme-dark .circle-hole span{color:#111!important}
 .app.theme-light .circle-legend-item,.app.theme-dark .circle-legend-item{color:#111!important}
 .app.theme-light .chart-panel:before,.app.theme-dark .chart-panel:before{color:#333!important}
+
+/* أربعة أنماط احترافية للبطاقات مع بقاء مساحة المخطط بيضاء */
+.card-style-green .stat,.card-style-green .settings-box,.card-style-green .circle-card{background:linear-gradient(135deg,#f0f7f3,#dcece4)!important;border-color:#afd0be!important}
+.card-style-green .stat:nth-child(even){background:linear-gradient(135deg,#e4f1e9,#cfe3d8)!important}
+.card-style-green .settings-box{box-shadow:inset 3px 0 #6b9f82}
+.card-style-gray .stat,.card-style-gray .settings-box,.card-style-gray .circle-card{background:linear-gradient(135deg,#fafafa,#e5e7e9)!important;border-color:#c2c6ca!important}
+.card-style-gray .stat:nth-child(even){background:linear-gradient(135deg,#f0f1f2,#d9dcdf)!important}
+.card-style-gray .settings-box{box-shadow:inset 3px 0 #737980}
+.card-style-blue .stat,.card-style-blue .settings-box,.card-style-blue .circle-card{background:linear-gradient(135deg,#f1f5fa,#dce7f2)!important;border-color:#b6c8da!important}
+.card-style-blue .stat:nth-child(even){background:linear-gradient(135deg,#e7eff7,#d0deec)!important}
+.card-style-blue .settings-box{box-shadow:inset 3px 0 #607f9c}
+.card-style-sand .stat,.card-style-sand .settings-box,.card-style-sand .circle-card{background:linear-gradient(135deg,#fcfaf6,#eee5d7)!important;border-color:#d6c5aa!important}
+.card-style-sand .stat:nth-child(even){background:linear-gradient(135deg,#f6efe5,#e5d7c3)!important}
+.card-style-sand .settings-box{box-shadow:inset 3px 0 #9a7a52}
+.card-style-picker{margin-bottom:14px}.card-style-swatches{display:flex;gap:6px;margin-top:7px}.card-style-swatch{height:14px;flex:1;border-radius:4px;border:1px solid #999}.card-style-swatch.green{background:linear-gradient(90deg,#f0f7f3,#cfe3d8);border-color:#afd0be}.card-style-swatch.gray{background:linear-gradient(90deg,#fafafa,#d9dcdf);border-color:#c2c6ca}.card-style-swatch.blue{background:linear-gradient(90deg,#f1f5fa,#d0deec);border-color:#b6c8da}.card-style-swatch.sand{background:linear-gradient(90deg,#fcfaf6,#e5d7c3);border-color:#d6c5aa}
