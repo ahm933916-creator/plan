@@ -31,8 +31,8 @@ const metricText=(value,total,mode)=>{const pct=total?Math.round(value/total*100
 
 export function Hierarchy({tree,chart,colors,title,displayMode='both',labelColor='#e7f0f7',labelFontSize=14,valueColor='#e5f5ff',valueFontSize=12}){
  const total=tree.reduce((s,d)=>s+d.value,0)||1;const nameSize=chartSize(labelFontSize,14,10,20),valueSize=chartSize(valueFontSize,12,10,18);
- const label={color:labelColor,fontSize:nameSize,fontFamily:'Cairo',fontWeight:600,formatter:p=>{const value=metricText(p.value,total,displayMode);return value?`${p.name}\n${value}`:p.name;}};
- const option={color:colors,tooltip:{trigger:'item',formatter:p=>`${p.name}<br/><b>${metricText(p.value,total,displayMode)}</b>`},title:{text:title,left:'center',top:10,textStyle:{color:labelColor,fontFamily:'Cairo',fontSize:chartSize(labelFontSize,16,12,26),fontWeight:700}},series:[{type:chart,data:tree,top:55,bottom:20,left:15,right:15,label,itemStyle:{borderColor:'#0a1828',borderWidth:2},labelLayout:{hideOverlap:true},emphasis:{label:{fontSize:valueSize+2,fontWeight:700}}}]};
+ const label={color:labelColor,fontSize:nameSize,fontFamily:'Cairo',fontWeight:600,formatter:p=>{const value=metricText(p.value,total,displayMode),isSmall=typeof p.percent==='number'&&p.percent<10&&!p.data?.children;if(isSmall)return '';return value?`${p.name}\n${value}`:p.name;}};
+ const option={color:colors,tooltip:{trigger:'item',formatter:p=>`${p.name}<br/><b>${metricText(p.value,total,displayMode)}</b>`},title:{text:title,left:'center',top:10,textStyle:{color:labelColor,fontFamily:'Cairo',fontSize:chartSize(labelFontSize,16,12,26),fontWeight:700}},series:[{type:chart,data:tree,top:55,bottom:20,left:15,right:15,label,itemStyle:{borderColor:'#111111',borderWidth:3},levels:[{}, {itemStyle:{borderColor:'#111111',borderWidth:3}}, {itemStyle:{borderColor:'#9CA3AF',borderWidth:2}}],labelLayout:{hideOverlap:true},emphasis:{label:{fontSize:valueSize+2,fontWeight:700}}}]};
  return <div className="chart-card"><EChart option={option}/></div>;
 }
 
