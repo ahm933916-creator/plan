@@ -219,3 +219,9 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
 .app.theme-dark .card-style-picker .card-style-swatches{opacity:.7}
 
 .chart-pan-controls{position:sticky;top:0;z-index:8;display:flex;justify-content:flex-start;gap:5px;width:max-content;padding:4px;background:#0a1828cc;border:1px solid #29465b;border-radius:7px;backdrop-filter:blur(5px);direction:ltr}.chart-pan-controls button{width:30px;height:27px;border:1px solid #3a6075;border-radius:5px;background:#10283a;color:#d5edf0;font-size:16px;line-height:1}.chart-pan-controls button:hover{background:#27d3c2;color:#06131e;border-color:#27d3c2}.chart-panel{scrollbar-color:#27d3c2 #102335;scrollbar-width:thin}.chart-panel::-webkit-scrollbar{width:12px;height:12px}.chart-panel::-webkit-scrollbar-track{background:#102335;border-radius:8px}.chart-panel::-webkit-scrollbar-thumb{background:#27d3c2;border:3px solid #102335;border-radius:8px}.chart-panel::-webkit-scrollbar-thumb:hover{background:#56b4e9}
+
+/* مواضع العنوان والشرح المختارة من لوحة التحكم */
+.print-report-head.report-head-positioned{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto auto auto;align-items:center;min-height:22mm;gap:1mm 4mm}
+.print-report-head.report-head-positioned>b{grid-column:2;grid-row:1}
+.print-report-head.report-head-positioned h2,.print-report-head.report-head-positioned p{margin:0;align-self:center}
+@media print{.print-report-head.report-head-positioned{min-height:18mm}}
