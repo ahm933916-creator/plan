@@ -225,3 +225,17 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
 .print-report-head.report-head-positioned>b{grid-column:2;grid-row:1}
 .print-report-head.report-head-positioned h2,.print-report-head.report-head-positioned p{margin:0;align-self:center}
 @media print{.print-report-head.report-head-positioned{min-height:22mm}}
+
+
+/* مساحة عمل مركزة: أدوات النوع والتكبير فوق المخطط مباشرة */
+.viz-header{margin-bottom:10px;min-height:34px}
+.viz-actions{flex:1;justify-content:flex-start}
+.top-zoom-controls{display:flex;align-items:center;gap:5px;margin-inline-start:4px;padding:3px 6px;border:1px solid #294258;border-radius:7px;background:#0d1e30}
+.top-zoom-controls input{width:105px;accent-color:#27d3c2}
+.top-zoom-controls button{width:24px;height:24px;border:1px solid #294258;background:#0c1d2e;color:#b9ced8;border-radius:5px;font-size:15px;line-height:1}
+.top-zoom-controls button:hover{border-color:#27d3c2;color:#27d3c2}
+.top-zoom-controls b{min-width:38px;color:#27d3c2;font:10px 'IBM Plex Mono';text-align:center}
+.chart-panel{cursor:grab;touch-action:none}
+.chart-panel:active{cursor:grabbing}
+.chart-panel .chart-pan-controls{z-index:5}
+@media(max-width:700px){.top-zoom-controls input{width:70px}.viz-actions{flex-wrap:wrap}.chart-tabs{max-width:100%}}
