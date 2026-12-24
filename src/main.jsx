@@ -31,16 +31,16 @@ function ChartSummary({tree,title,description,colors,displayMode='percent'}){
  const preferredLayers=[layerNames.find(name=>/ذكر|male/i.test(name)),layerNames.find(name=>/أنث|female/i.test(name))].filter(Boolean);
  const selectedLayers=[...new Set([...preferredLayers,...layerNames])].slice(0,2);
  const layerStat=(name,direction)=>{const entries=tree.map(item=>{const provinceTotal=Number(item.value||0);const child=(item.children||[]).find(entry=>entry.name===name);const value=Number(child?.value||0);return {province:item.name,value,pct:provinceTotal?value/provinceTotal*100:0};});if(!entries.length)return 'لا توجد بيانات';entries.sort((a,b)=>direction==='max'?(b.pct-a.pct||b.value-a.value):(a.pct-b.pct||a.value-b.value));const target=entries[0].pct;const chosen=entries.filter(entry=>Math.abs(entry.pct-target)<1e-9);const pct=Math.round(target);const valueText=displayMode==='count'?chosen[0].value.toLocaleString('ar-SY'):displayMode==='both'?`${chosen[0].value.toLocaleString('ar-SY')} · ${pct}%`:displayMode==='none'?'':`${pct}%`;return `${name}${valueText?` ${valueText}`:''}: ${chosen.map(entry=>entry.province).join('-')}`;};
- const layerChips=layers.length?layers.map(([name,value],i)=><span className="summary-layer-chip" key={name} style={{backgroundColor:colors[i%colors.length]}}>{name} {Math.round(value/total*100)}%</span>):'—';
+ const layerChips=layers.length?layers.map(([name],i)=><span className="summary-layer-chip" key={name} style={{backgroundColor:colors[i%colors.length]}}>{name}</span>):'—';
  const highestLayers=selectedLayers.map(name=>layerStat(name,'max'));
  const lowestLayers=selectedLayers.map(name=>layerStat(name,'min'));
  const rows=[
   ['موضوع المخطط',title||'—'],
   ['أعلى محافظة',ranked[0]?`${ranked[0].name} · ${metric(ranked[0].value)}`:'لا توجد بيانات'],
   ['أقل محافظة',ranked.length?`${ranked[ranked.length-1].name} · ${metric(ranked[ranked.length-1].value)}`:'لا توجد بيانات'],
-  ['توصيف الطبقات',layerChips],
   ['الطبقة الغالبة',highestLayers.length?highestLayers.join('، '):'لا توجد طبقات'],
-  ['الطبقة الأقل',lowestLayers.length?lowestLayers.join('، '):'لا توجد طبقات']
+  ['الطبقة الأقل',lowestLayers.length?lowestLayers.join('، '):'لا توجد طبقات'],
+  ['توصيف الطبقات',layerChips]
  ];
  return <section className="chart-summary" style={{'--summary-primary':colors[0]||'#1f3b60','--summary-secondary':colors[1]||'#e69f00','--summary-ink':colors[0]||'#173044'}}><header className="chart-summary-head"><h3>{title||'شرح المخطط'}</h3>{description&&<p>{description}</p>}</header><table><tbody>{rows.map(([label,value])=><tr key={label}><th>{label}</th><td>{value}</td></tr>)}</tbody></table></section>;
 }
