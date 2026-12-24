@@ -27,16 +27,20 @@ function ChartSummary({tree,title,description,colors,displayMode='percent'}){
  const layerTotals=new Map(),layerEntries=new Map();
  tree.forEach(item=>(item.children||[]).forEach(child=>{const value=Number(child.value||0);layerTotals.set(child.name,(layerTotals.get(child.name)||0)+value);if(!layerEntries.has(child.name))layerEntries.set(child.name,[]);if(value>0)layerEntries.get(child.name).push({province:item.name,value});}));
  const layers=[...layerTotals.entries()].sort((a,b)=>b[1]-a[1]);
- const layerDetails=name=>{const entries=(layerEntries.get(name)||[]).sort((a,b)=>b.value-a.value).slice(0,3);return entries.length?entries.map(entry=>`${entry.province} ${metric(entry.value)}`).join('، '):'لا توجد بيانات';};
+ const layerNames=layers.map(([name])=>name);
+ const preferredLayers=[layerNames.find(name=>/ذكر|male/i.test(name)),layerNames.find(name=>/أنث|female/i.test(name))].filter(Boolean);
+ const selectedLayers=[...new Set([...preferredLayers,...layerNames])].slice(0,2);
+ const layerStat=(name,direction)=>{const entries=tree.map(item=>{const provinceTotal=Number(item.value||0);const child=(item.children||[]).find(entry=>entry.name===name);const value=Number(child?.value||0);return {province:item.name,value,pct:provinceTotal?value/provinceTotal*100:0};});if(!entries.length)return 'لا توجد بيانات';entries.sort((a,b)=>direction==='max'?(b.pct-a.pct||b.value-a.value):(a.pct-b.pct||a.value-b.value));const entry=entries[0];const pct=Math.round(entry.pct);const shown=displayMode==='count'?entry.value.toLocaleString('ar-SY'):displayMode==='both'?`${entry.value.toLocaleString('ar-SY')} · ${pct}%`:displayMode==='none'?'':`${pct}%`;return `${name}: ${entry.province}${shown?` · ${shown}`:''}`;};
  const layerChips=layers.length?layers.map(([name,value],i)=><span className="summary-layer-chip" key={name} style={{backgroundColor:colors[i%colors.length]}}>{name} {Math.round(value/total*100)}%</span>):'—';
- const dominant=layers[0],least=layers.length>1?layers[layers.length-1]:null;
+ const highestLayers=selectedLayers.map(name=>layerStat(name,'max'));
+ const lowestLayers=selectedLayers.map(name=>layerStat(name,'min'));
  const rows=[
   ['موضوع المخطط',title||'—'],
   ['أعلى محافظة',ranked[0]?`${ranked[0].name} · ${metric(ranked[0].value)}`:'لا توجد بيانات'],
   ['أقل محافظة',ranked.length?`${ranked[ranked.length-1].name} · ${metric(ranked[ranked.length-1].value)}`:'لا توجد بيانات'],
   ['توصيف الطبقات',layerChips],
-  ['الطبقة الغالبة',dominant?`${dominant[0]}: ${layerDetails(dominant[0])}`:'لا توجد طبقات'],
-  ['الطبقة الأقل',least?`${least[0]}: ${layerDetails(least[0])}`:dominant?'لا توجد طبقة مقارنة':'لا توجد طبقات']
+  ['الطبقة الغالبة',highestLayers.length?highestLayers.join('، '):'لا توجد طبقات'],
+  ['الطبقة الأقل',lowestLayers.length?lowestLayers.join('، '):'لا توجد طبقات']
  ];
  return <section className="chart-summary" style={{'--summary-primary':colors[0]||'#1f3b60','--summary-secondary':colors[1]||'#e69f00','--summary-ink':colors[0]||'#173044'}}><header className="chart-summary-head"><h3>{title||'شرح المخطط'}</h3>{description&&<p>{description}</p>}</header><table><tbody>{rows.map(([label,value])=><tr key={label}><th>{label}</th><td>{value}</td></tr>)}</tbody></table></section>;
 }
