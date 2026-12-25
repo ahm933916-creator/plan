@@ -389,4 +389,16 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
     max-height:155mm!important;
   }
 }
+/* أوضاع تخطيط ثابتة بدل التكبير اليدوي */
+.layout-side{display:grid;grid-template-columns:minmax(0,3fr) minmax(220px,1fr);direction:rtl;gap:18px;align-items:stretch}
+.layout-side>.chart-view-shell{grid-column:1;grid-row:1}
+.layout-side>.chart-summary{grid-column:2;grid-row:1}
+.layout-bottom{display:grid;grid-template-rows:minmax(0,3fr) minmax(0,1fr);direction:rtl;gap:18px;align-items:stretch}
+.layout-bottom>.chart-view-shell{grid-row:1}
+.layout-bottom>.chart-summary{grid-row:2}
+.layout-full{display:block}
+.layout-full>.chart-summary{margin-top:18px}
+.chart-panel>.report-object{transform:none!important;transform-origin:top right!important}
+.chart-panel{cursor:default!important;touch-action:auto!important}
+@media(max-width:900px){.layout-side{grid-template-columns:1fr}.layout-side>.chart-view-shell,.layout-side>.chart-summary{grid-column:1;grid-row:auto}}
 
