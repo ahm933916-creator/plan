@@ -60,7 +60,7 @@ const [rows,setRows]=useState(demoRows),[fileName,setFileName]=useState('بيا�
  const pdfIds=new Map();
  clone.querySelectorAll('[id]').forEach((node,index)=>{const oldId=node.getAttribute('id');if(!oldId)return;const nextId=`pdf-${index}-${oldId}`;pdfIds.set(oldId,nextId);node.setAttribute('id',nextId);});
  clone.querySelectorAll('*').forEach(node=>{[...node.attributes].forEach(attr=>{let value=attr.value;pdfIds.forEach((nextId,oldId)=>{value=value.replaceAll(`url(#${oldId})`,`url(#${nextId})`).replaceAll(`#${oldId}`,`#${nextId}`);});if(value!==attr.value)node.setAttribute(attr.name,value);});});
- const sourceStyle=source.getAttribute('style')||'';const pdfSourceStyle=sourceStyle.replace(/transform:[^;]+;?/g,'').replace(/background(?:-color)?:[^;]+;?/g,'');const canvases=[...source.querySelectorAll('canvas')];clone.querySelectorAll('canvas').forEach((canvas,i)=>{const original=canvases[i],img=document.createElement('img');try{img.src=original.toDataURL('image/png');img.width=original.width;img.height=original.height;}catch(e){}img.style.cssText='display:block;width:100%;height:auto;min-height:220px;object-fit:contain;margin:auto';canvas.replaceWith(img)});win.document.write(`<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 landscape;margin:8mm}
+ const sourceStyle=source.getAttribute('style')||'';const pdfSourceStyle=sourceStyle.replace(/transform:[^;]+;?/g,'').replace(/background(?:-color)?:[^;]+;?/g,'');const canvases=[...source.querySelectorAll('canvas')];clone.querySelectorAll('canvas').forEach((canvas,i)=>{const original=canvases[i],img=document.createElement('img');try{img.src=original.toDataURL('image/png');img.width=original.width;img.height=original.height;}catch(e){}img.style.cssText='display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;margin:auto';canvas.replaceWith(img)});win.document.write(`<!doctype html><html dir="rtl"><head><meta charset="utf-8"><title>${title}</title><style>@page{size:A4 landscape;margin:8mm}
 *{box-sizing:border-box}
 html,body{margin:0;padding:0;background:#fff;color:#111;font-family:Tajawal,Cairo,Arial,sans-serif}
 body{overflow:visible}
@@ -87,7 +87,11 @@ body{overflow:visible}
 .chart-composition.layout-full>.chart-summary{break-before:page!important;page-break-before:always!important;margin-top:10mm!important}
 .chart-view-shell{width:100%!important;min-width:0!important;min-height:0!important;overflow:visible!important;border:0!important;padding:0!important;background:transparent!important}
 .chart-card{width:100%!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:visible!important;background:transparent!important;border:0!important;padding:0!important;display:flex;align-items:center;justify-content:center}
-.chart-card>img{display:block!important;width:100%!important;max-width:100%!important;height:auto!important;object-fit:contain!important;margin:auto!important}
+.chart-card img{display:block!important;width:100%!important;max-width:100%!important;height:100%!important;max-height:100%!important;object-fit:contain!important;margin:auto!important}
+.chart-card>div,.chart-card>div[style]{width:100%!important;max-width:100%!important;height:100%!important;min-height:0!important;max-height:100%!important}
+.chart-composition.layout-side .chart-view-shell{height:155mm!important;min-height:155mm!important;max-height:155mm!important}
+.chart-composition.layout-bottom .chart-view-shell{height:125mm!important;min-height:125mm!important;max-height:125mm!important}
+.chart-composition.layout-full .chart-view-shell{height:155mm!important;min-height:155mm!important;max-height:155mm!important}
 .chart-card>div[style]{width:100%!important;max-width:100%!important}
 .js-plotly-plot,.plotly,.plot-container,.svg-container{max-width:100%!important}
 .modebar,.modebar-container,.plotly-notifier{display:none!important}
