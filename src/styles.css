@@ -299,3 +299,8 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
 .chart-composition.summary-right{grid-template-columns:minmax(0,1fr) minmax(250px,280px)!important;column-gap:32px!important}
 .chart-composition.summary-right>.chart-view-shell{grid-column:1!important;grid-row:1!important;border-right:2px solid #9aaeb9;border-left:0;padding-right:22px;padding-left:0}
 .chart-composition.summary-right>.chart-summary{grid-column:2!important;grid-row:1!important}
+
+/* تكبير المخطط يبدأ دائمًا من أعلى اليمين ولا يغيّر نقطة البداية */
+.chart-panel>.report-object{transform-origin:top right!important;margin:0!important;overflow:visible!important}
+.chart-panel{overflow:auto!important;overflow-x:auto!important;overflow-y:auto!important}
+.chart-composition.summary-left,.chart-composition.summary-bottom{transform-origin:top right}
