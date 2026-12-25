@@ -291,3 +291,11 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
 @media(max-width:900px){.chart-summary-horizontal tbody{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:560px){.chart-summary-horizontal tbody{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.chart-summary-horizontal tbody{grid-template-columns:repeat(6,minmax(0,1fr))}.chart-summary-horizontal th,.chart-summary-horizontal td{padding:7px 5px;font-size:9pt}}
+
+/* المواضع الدلالية: عند اختيار يسار يكون الجدول يسارًا والمخطط يمينًا */
+.chart-composition.summary-left{grid-template-columns:minmax(250px,280px) minmax(0,1fr)!important;column-gap:32px!important}
+.chart-composition.summary-left>.chart-summary{grid-column:1!important;grid-row:1!important}
+.chart-composition.summary-left>.chart-view-shell{grid-column:2!important;grid-row:1!important;border-left:2px solid #9aaeb9;border-right:0;padding-left:22px;padding-right:0}
+.chart-composition.summary-right{grid-template-columns:minmax(0,1fr) minmax(250px,280px)!important;column-gap:32px!important}
+.chart-composition.summary-right>.chart-view-shell{grid-column:1!important;grid-row:1!important;border-right:2px solid #9aaeb9;border-left:0;padding-right:22px;padding-left:0}
+.chart-composition.summary-right>.chart-summary{grid-column:2!important;grid-row:1!important}
