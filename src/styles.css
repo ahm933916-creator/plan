@@ -407,4 +407,9 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
 .layout-side>.chart-view-shell,.layout-bottom>.chart-view-shell,.layout-full>.chart-view-shell{height:100%;min-height:0;max-height:100%;overflow:hidden}
 .layout-side .chart-card,.layout-bottom .chart-card,.layout-full .chart-card{height:100%;min-height:0;max-height:100%;overflow:hidden}
 .layout-side .chart-card>div[style],.layout-bottom .chart-card>div[style],.layout-full .chart-card>div[style],.layout-side .chart-card .js-plotly-plot,.layout-bottom .chart-card .js-plotly-plot,.layout-full .chart-card .js-plotly-plot{height:100%!important;max-height:100%!important;width:100%!important}
+/* الحفاظ على شكل المخططات المركبة عند التصدير */
+.modebar,.modebar-container,.plotly-notifier{display:none!important}
+.marimekko-card{display:block!important;box-sizing:border-box!important}
+.marimekko-card .js-plotly-plot,.marimekko-card .plot-container,.marimekko-card .svg-container{max-width:100%!important}
+.chart-card:has(.circle-network),.chart-view-shell:has(.circle-network){overflow:visible!important}
 
