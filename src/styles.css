@@ -354,4 +354,39 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
 .chart-panel>.report-object .chart-composition{
   transform-origin:top right;
 }
+/* إخراج PDF آمن لكل المخططات: استغلال العرض، تكبير محدود داخل صفحة A4، بلا فراغ يمين أو قص يسار */
+@media print{
+  .print-report-chart{
+    width:100%!important;
+    max-width:100%!important;
+    overflow:visible!important;
+    transform:none!important;
+  }
+  .print-report-chart .chart-composition,
+  .print-report-chart .chart-view-shell,
+  .print-report-chart .chart-card{
+    width:100%!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+    overflow:visible!important;
+  }
+  .print-report-chart .chart-card{
+    height:155mm!important;
+    min-height:155mm!important;
+    background:transparent!important;
+  }
+  .print-report-chart .chart-card>div[style],
+  .print-report-chart .chart-card>div[style*="height"],
+  .print-report-chart .chart-card .js-plotly-plot{
+    width:100%!important;
+    max-width:100%!important;
+    height:155mm!important;
+    max-height:155mm!important;
+  }
+  .print-report-chart .chart-card canvas,
+  .print-report-chart .chart-card svg{
+    max-width:100%!important;
+    max-height:155mm!important;
+  }
+}
 
