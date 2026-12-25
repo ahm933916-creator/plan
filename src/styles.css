@@ -313,3 +313,35 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
   .print-report-chart{transform-origin:top right!important;overflow:visible!important;}
   .report-print-area{overflow:visible!important}
 }
+/* المخططات بلا بطاقة: شفافة، بلا إطار، وتبدأ من حافة مساحة الرسم */
+.chart-view-shell--bare{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0!important;
+  transform-origin:top right;
+}
+.chart-view-shell--bare .chart-card{
+  background:transparent!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  padding:0!important;
+  margin:0!important;
+  justify-content:flex-start;
+}
+.chart-view-shell--bare .marimekko-card{
+  padding:0!important;
+}
+.chart-view-shell--bare .syria-map-card{
+  padding:0!important;
+}
+.chart-composition.summary-left>.chart-view-shell--bare,
+.chart-composition.summary-right>.chart-view-shell--bare,
+.chart-composition.summary-bottom>.chart-view-shell--bare{
+  border:0!important;
+  padding:0!important;
+}
+
