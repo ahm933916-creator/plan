@@ -457,3 +457,73 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
   .print-report-chart .syria-real-svg{width:100%!important;height:100%!important;display:block!important}
   .print-report-chart .map-actions,.print-report-chart .modebar,.print-report-chart .modebar-container,.print-report-chart .plotly-notifier{display:none!important}
 }
+
+
+/* تثبيت مساحة الرسم في الطباعة حسب التخطيط، مع إبقاء الجدول في خانة مستقلة */
+@media print{
+  .print-report-chart .chart-composition.layout-side{
+    grid-template-columns:minmax(0,3fr) minmax(0,1fr)!important;
+    grid-template-rows:minmax(0,155mm)!important;
+    height:155mm!important;
+    min-height:155mm!important;
+    align-items:stretch!important;
+  }
+  .print-report-chart .chart-composition.layout-side>.chart-view-shell{
+    height:155mm!important;
+    min-height:155mm!important;
+    max-height:155mm!important;
+    overflow:visible!important;
+  }
+  .print-report-chart .chart-composition.layout-bottom{
+    grid-template-rows:minmax(0,125mm) minmax(0,45mm)!important;
+    height:170mm!important;
+    min-height:170mm!important;
+    max-height:170mm!important;
+    align-items:stretch!important;
+  }
+  .print-report-chart .chart-composition.layout-bottom>.chart-view-shell{
+    height:125mm!important;
+    min-height:125mm!important;
+    max-height:125mm!important;
+    overflow:visible!important;
+  }
+  .print-report-chart .chart-composition.layout-full>.chart-view-shell{
+    height:155mm!important;
+    min-height:155mm!important;
+    max-height:155mm!important;
+    overflow:visible!important;
+  }
+  .print-report-chart .chart-composition.layout-side .chart-card,
+  .print-report-chart .chart-composition.layout-full .chart-card{
+    height:155mm!important;
+    min-height:155mm!important;
+    max-height:155mm!important;
+    overflow:visible!important;
+  }
+  .print-report-chart .chart-composition.layout-bottom .chart-card{
+    height:125mm!important;
+    min-height:125mm!important;
+    max-height:125mm!important;
+    overflow:visible!important;
+  }
+  .print-report-chart .chart-card>div[style],
+  .print-report-chart .chart-card>div[style*="height"],
+  .print-report-chart .chart-card .js-plotly-plot,
+  .print-report-chart .chart-card .plot-container,
+  .print-report-chart .chart-card .svg-container{
+    height:100%!important;
+    min-height:0!important;
+    max-height:100%!important;
+    overflow:visible!important;
+  }
+  .print-report-chart .chart-summary{
+    position:relative!important;
+    z-index:2!important;
+    align-self:stretch!important;
+    overflow:visible!important;
+  }
+  .print-report-chart .chart-summary table{
+    position:relative!important;
+    z-index:3!important;
+  }
+}
