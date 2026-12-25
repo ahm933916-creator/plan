@@ -344,4 +344,14 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
   border:0!important;
   padding:0!important;
 }
+/* مرحلة التكبير نفسها شفافة ومرتكزة دائمًا عند أعلى اليمين؛
+   لذلك يمتد التكبير إلى اليسار والأسفل بدل توليد فراغ أعلى الرسم. */
+.chart-panel>.report-object{
+  background:transparent!important;
+  transform-origin:top right!important;
+  margin:0!important;
+}
+.chart-panel>.report-object .chart-composition{
+  transform-origin:top right;
+}
 
