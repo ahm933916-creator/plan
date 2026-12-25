@@ -8,7 +8,7 @@ const chartSize=(value,fallback,min,max)=>Math.max(min,Math.min(max,Number(value
 
 function EChart({option,height=360}){
  const ref=useRef(null);
- useEffect(()=>{if(!ref.current)return;const chart=echarts.init(ref.current);chart.setOption(option,{notMerge:true});const onResize=()=>chart.resize();window.addEventListener('resize',onResize);return()=>{window.removeEventListener('resize',onResize);chart.dispose();};},[option]);
+ useEffect(()=>{if(!ref.current)return;const chart=echarts.init(ref.current);chart.setOption(option,{notMerge:true});const onResize=()=>chart.resize();const observer=typeof ResizeObserver!=='undefined'?new ResizeObserver(onResize):null;observer?.observe(ref.current);window.addEventListener('resize',onResize);requestAnimationFrame(onResize);return()=>{window.removeEventListener('resize',onResize);observer?.disconnect();chart.dispose();};},[option]);
  return <div ref={ref} style={{width:'100%',height}}/>;
 }
 

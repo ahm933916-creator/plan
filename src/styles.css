@@ -401,4 +401,10 @@ body{font-family:'Tajawal','Cairo',Arial,sans-serif;color:#173044}h1,h2,h3,h4,.b
 .chart-panel>.report-object{transform:none!important;transform-origin:top right!important}
 .chart-panel{cursor:default!important;touch-action:auto!important}
 @media(max-width:900px){.layout-side{grid-template-columns:1fr}.layout-side>.chart-view-shell,.layout-side>.chart-summary{grid-column:1;grid-row:auto}}
+/* تحجيم تلقائي: الرسم يملأ المساحة المتاحة في كل وضع دون تكبير يدوي أو قص */
+.chart-panel>.report-object{height:100%;min-height:0!important}
+.chart-composition.layout-side,.chart-composition.layout-bottom,.chart-composition.layout-full{height:100%;min-height:0;max-height:100%;overflow:hidden}
+.layout-side>.chart-view-shell,.layout-bottom>.chart-view-shell,.layout-full>.chart-view-shell{height:100%;min-height:0;max-height:100%;overflow:hidden}
+.layout-side .chart-card,.layout-bottom .chart-card,.layout-full .chart-card{height:100%;min-height:0;max-height:100%;overflow:hidden}
+.layout-side .chart-card>div[style],.layout-bottom .chart-card>div[style],.layout-full .chart-card>div[style],.layout-side .chart-card .js-plotly-plot,.layout-bottom .chart-card .js-plotly-plot,.layout-full .chart-card .js-plotly-plot{height:100%!important;max-height:100%!important;width:100%!important}
 
